@@ -1,0 +1,23 @@
+{
+  "development": {
+    "username": "root",
+    "password": "interview123",
+    "database": "interview",
+    "host": "mysql",
+    "dialect": "mysql"
+  },
+  "test": {
+    "username": "root",
+    "password": "interview123",
+    "database": "interview",
+    "host": "mysql",
+    "dialect": "mysql"
+  },
+  "production": {
+    "username": "root",
+    "password": "interview123",
+    "database": "interview",
+    "host": "mysql",
+    "dialect": "mysql"
+  }
+}
