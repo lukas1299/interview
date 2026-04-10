@@ -18,11 +18,14 @@ export function EditMessagePopover({ id, currentMessage }: EditMessageProps) {
   const [newMessage, setNewMessage] = useState(currentMessage);
   const [updateMessage, { isLoading }] = useUpdateMessageMutation();
 
+  const MAX_LENGTH = 100;
+  const isInvalid = newMessage.trim().length === 0 || newMessage.length >= MAX_LENGTH;
+
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       await updateMessage({ id, message: newMessage }).unwrap();
-      setIsOpen(false); 
+      setIsOpen(false);
     } catch (err) {
       console.error("Błąd edycji:", err);
     }
@@ -44,29 +47,42 @@ export function EditMessagePopover({ id, currentMessage }: EditMessageProps) {
             </p>
           </div>
           <div className="grid gap-2">
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor={`edit-${id}`}>Treść</Label>
-              <Input
-                id={`edit-${id}`}
-                value={newMessage}
-                onChange={(e) => setNewMessage(e.target.value)}
-                className="col-span-3 h-8 border-border bg-background"
-              />
+            <div className="grid grid-cols-4 items-start gap-4">
+              <Label htmlFor={`edit-${id}`} className="mt-2">
+                Treść
+              </Label>
+              <div className="col-span-3 flex flex-col gap-1">
+                <Input
+                  id={`edit-${id}`}
+                  value={newMessage}
+                  onChange={(e) => setNewMessage(e.target.value)}
+                  maxLength={MAX_LENGTH}
+                  className="h-8 border-border bg-background"
+                />
+                <div className="flex justify-end px-1">
+                  <span className={`text-[10px] uppercase tracking-wider ${newMessage.length >= MAX_LENGTH || newMessage.length === 0
+                      ? "text-red-500 font-bold"
+                      : "text-muted-foreground"
+                    }`}>
+                    {newMessage.length} / {MAX_LENGTH}
+                  </span>
+                </div>
+              </div>
             </div>
             <div className="flex justify-end gap-2 mt-2">
-              <Button 
-                type="button" 
-                variant="ghost" 
-                size="sm" 
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
                 onClick={() => setIsOpen(false)}
               >
                 Anuluj
               </Button>
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 className=" rounded-full bg-primary hover:opacity-90 transition-all"
-                size="sm" 
-                disabled={isLoading || newMessage === currentMessage}
+                size="sm"
+                disabled={isLoading || newMessage === currentMessage || isInvalid}
               >
                 {isLoading ? "..." : "Zapisz "}
               </Button>
