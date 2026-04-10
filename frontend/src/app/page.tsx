@@ -1,6 +1,6 @@
 'use client';
 
-import { useGetAllMessagesQuery, useDeleteMessageMutation } from "./src/service/messageApi";
+import { useGetAllMessagesQuery, useDeleteMessageMutation } from "../service/messageApi";
 
 import {
   Table,
@@ -10,12 +10,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from "../components/ui/table"
 
 
-import { Button } from "@/components/ui/button"
-import AddMessageSidebar from "./src/components/AddMessageSidebar";
-import { EditMessagePopover } from "./src/components/EditMessagePopover";
+import { Button } from "../components/ui/button"
+import AddMessageSidebar from "../components/messages/AddMessageSidebar";
+import { EditMessagePopover } from "../components/messages/EditMessagePopover";
 
 export default function Home() {
   const { data: messages, isLoading } = useGetAllMessagesQuery();

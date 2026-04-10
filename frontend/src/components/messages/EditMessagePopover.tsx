@@ -1,17 +1,17 @@
 'use client';
 
 import { useState } from "react";
-import { useUpdateMessageMutation } from "../service/messageApi"
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useUpdateMessageMutation } from "../../service/messageApi"
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover";
+} from "../ui/popover";
 
-import type { EditMessageProps } from '../types/types';
+import type { EditMessageProps } from '../../types/types';
 
 export function EditMessagePopover({ id, currentMessage }: EditMessageProps) {
   const [isOpen, setIsOpen] = useState(false);
